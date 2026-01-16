@@ -1,68 +1,160 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  --bg1: #0b1020;
+  --bg2: #070a14;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
   min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(900px 520px at 20% 10%, rgba(99, 102, 241, 0.22), transparent 60%),
+    radial-gradient(900px 520px at 80% 15%, rgba(236, 72, 153, 0.20), transparent 60%),
+    radial-gradient(900px 520px at 50% 85%, rgba(34, 211, 238, 0.16), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: #e9eef8;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.glass {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.movie-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  overflow: hidden;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.poster {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-wrap {
+  position: relative;
+}
+
+.poster-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.05), transparent);
+  pointer-events: none;
+}
+
+.poster-badges {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badge-soft {
+  background: rgba(15, 23, 42, 0.75) !important; /* deep navy */
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(10px);
+  color: #f8fafc !important;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+.badge-soft svg {
+  stroke-width: 2.2;
+  opacity: 0.95;
+}
+
+.movie-card h3 {
+  color: #f1f5ff;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.muted {
+  color: rgba(226, 232, 255, 0.78);
+}
+
+.btn-soft {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(197, 190, 190, 0.14)!important;
+  color: #ccd0d8!important;
+}
+
+.btn-soft:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: #ffffff;
+}
+
+.muted {
+  color: rgba(233, 238, 248, 0.70);
+}
+
+.skeleton {
+  background: rgba(255,255,255,0.10);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  animation: shimmer 1.2s infinite;
+}
+
+.poster-badges .badge-soft {
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 8px 24px rgba(0,0,0,0.4);
+}
+
+/* Suggested movie chips styling */
+.suggested-chip {
+  background: rgba(255, 255, 255, 0.12); 
+  color: #f8f9fa; 
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  padding: 0.35rem 0.9rem; 
+  transition: background 0.2s, transform 0.2s;
+  border: 1px solid rgba(255,255,255,0.18);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.suggested-chip:hover {
+  background: rgba(255, 255, 255, 0.2); 
+  transform: translateY(-2px); 
+  cursor: pointer;
+}
+
+.suggested-chip:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.4);
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
 }

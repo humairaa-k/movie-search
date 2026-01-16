@@ -18,7 +18,7 @@ export default function SearchBar({searchTerm, setSearchTerm}) {
 
           {hasText? (
            <button
-           className='btn btn-sm btn-soft'
+           className='btn btn-sm btn-soft text-light border-0'
            type='button'
            onClick={() => setSearchTerm("")}
            aria-label= "Clear search"
@@ -29,19 +29,20 @@ export default function SearchBar({searchTerm, setSearchTerm}) {
           ) : null }
         </div>
 
-       {/* suggested movies components */}
-        <div className="mt-3 d-flex flex-wrap gap-2">
+       {/* suggested movies component */}
+        <div className="mt-3 d-flex flex-wrap gap-2 ">
             {['Batman','Dune','Spider-Man','Interstellar','Harry Potter'].map((chip)=>(
                <button
                key={chip}
                type='button'
-               className='btn btn-sm btn-soft rounded-pill'
+               className='btn btn-sm btn-soft rounded-pill suggested-chip'
                onClick={()=> setSearchTerm(chip)}>
                 {chip}
               </button>
             ))}
         </div>
     </div>
+
   )
 }
 
